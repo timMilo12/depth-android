@@ -159,7 +159,7 @@
 
   function renderHeader() {
     return '<header class="app-header">' +
-      '<div><div class="brand-mark dot-matrix">DEPTH</div><div class="brand-subtitle">Periods within periods</div><div class="offline-pill">Offline · on device</div></div>' +
+      '<div><div class="brand-mark display-type">DEPTH</div><div class="brand-subtitle">Periods within periods</div><div class="offline-pill">Offline · on device</div></div>' +
       '<div class="header-actions">' +
       '<button class="icon-button ' + (state.searchOpen ? 'active' : '') + '" data-action="toggle-search" aria-label="' + (state.searchOpen ? 'Close search' : 'Search periods') + '">' + icon(state.searchOpen ? 'close' : 'search') + '</button>' +
       '<button class="icon-button primary" data-action="new-period" aria-label="Add period">' + icon('plus') + '</button>' +
@@ -226,10 +226,10 @@
     let grid;
     if (state.view === 'month') grid = monthGrid();
     else if (state.view === 'week') grid = weekGrid();
-    else grid = '<div class="day-focus ' + (state.anchor === M.todayISO() ? 'today' : '') + '" data-drop-date="' + state.anchor + '"><div class="day-focus-weekday">' + formatWeekday(state.anchor) + '</div><div class="day-focus-date dot-matrix">' + M.parseDay(state.anchor).getDate() + '</div><div class="day-focus-weekday">' + new Intl.DateTimeFormat('en-US', { month: 'long' }).format(M.parseDay(state.anchor)) + '</div></div>';
+    else grid = '<div class="day-focus ' + (state.anchor === M.todayISO() ? 'today' : '') + '" data-drop-date="' + state.anchor + '"><div class="day-focus-weekday">' + formatWeekday(state.anchor) + '</div><div class="day-focus-date display-type">' + M.parseDay(state.anchor).getDate() + '</div><div class="day-focus-weekday">' + new Intl.DateTimeFormat('en-US', { month: 'long' }).format(M.parseDay(state.anchor)) + '</div></div>';
     return '<section class="calendar-card" aria-label="Calendar spine">' +
       '<div class="segmented">' + ['day', 'week', 'month'].map(function (view) { return '<button class="' + (state.view === view ? 'active' : '') + '" data-action="set-view" data-view="' + view + '">' + view.charAt(0).toUpperCase() + view.slice(1) + '</button>'; }).join('') + '</div>' +
-      '<div class="calendar-heading"><div class="calendar-title dot-matrix">' + escapeHTML(calendarTitle()) + '</div><div class="calendar-nav"><button class="today-button" data-action="today">Today</button><button class="icon-button" data-action="navigate" data-direction="-1" aria-label="Previous">' + icon('chevronLeft') + '</button><button class="icon-button" data-action="navigate" data-direction="1" aria-label="Next">' + icon('chevronRight') + '</button></div></div>' +
+      '<div class="calendar-heading"><div class="calendar-title display-type">' + escapeHTML(calendarTitle()) + '</div><div class="calendar-nav"><button class="today-button" data-action="today">Today</button><button class="icon-button" data-action="navigate" data-direction="-1" aria-label="Previous">' + icon('chevronLeft') + '</button><button class="icon-button" data-action="navigate" data-direction="1" aria-label="Next">' + icon('chevronRight') + '</button></div></div>' +
       grid + '</section>';
   }
 
@@ -265,20 +265,20 @@
       return period.parentId === null && M.overlaps(period, range[0], range[1]) && matchesFilters(period);
     }).sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
     const rangeName = state.view === 'day' ? 'day' : state.view === 'week' ? 'week' : 'month';
-    return calendarSpine() + filterChips() + '<section class="content-section"><div class="section-heading"><h2 class="section-title dot-matrix">On this ' + rangeName + '</h2><span class="section-count">' + periods.length + ' ' + (periods.length === 1 ? 'period' : 'periods') + '</span></div>' +
+    return calendarSpine() + filterChips() + '<section class="content-section"><div class="section-heading"><h2 class="section-title display-type">On this ' + rangeName + '</h2><span class="section-count">' + periods.length + ' ' + (periods.length === 1 ? 'period' : 'periods') + '</span></div>' +
       (periods.length ? groupPeriods(periods, false) : emptyState('Nothing on this ' + rangeName, 'Add a period, or drag one here from another layer.', 'new-period', 'Add a period')) +
       '<p class="drag-hint">Drag the dotted handle to reorder, nest, reassign, or schedule.</p></section>';
   }
 
   function miniWeekSpine() {
     const days = M.weekDates(state.anchor);
-    return '<section class="calendar-card"><div class="calendar-heading"><div class="calendar-title dot-matrix">' + escapeHTML(formatRange(days[0], days[6])) + '</div><div class="calendar-nav"><button class="today-button" data-action="today">Today</button><button class="icon-button" data-action="navigate-week" data-direction="-1" aria-label="Previous week">' + icon('chevronLeft') + '</button><button class="icon-button" data-action="navigate-week" data-direction="1" aria-label="Next week">' + icon('chevronRight') + '</button></div></div>' + weekGrid() + '</section>';
+    return '<section class="calendar-card"><div class="calendar-heading"><div class="calendar-title display-type">' + escapeHTML(formatRange(days[0], days[6])) + '</div><div class="calendar-nav"><button class="today-button" data-action="today">Today</button><button class="icon-button" data-action="navigate-week" data-direction="-1" aria-label="Previous week">' + icon('chevronLeft') + '</button><button class="icon-button" data-action="navigate-week" data-direction="1" aria-label="Next week">' + icon('chevronRight') + '</button></div></div>' + weekGrid() + '</section>';
   }
 
   function renderEventually() {
     const periods = M.unscheduled(state.periods).filter(matchesFilters);
-    return '<div class="view-heading"><h1 class="view-title dot-matrix">Eventually</h1><p class="view-subtitle">Unscheduled, still possible. Drag a period onto a date to give it a place in time.</p></div>' + miniWeekSpine() + filterChips() +
-      '<section class="content-section"><div class="section-heading"><h2 class="section-title dot-matrix">No fixed date</h2><span class="section-count">' + periods.length + '</span></div>' +
+    return '<div class="view-heading"><h1 class="view-title display-type">Eventually</h1><p class="view-subtitle">Unscheduled, still possible. Drag a period onto a date to give it a place in time.</p></div>' + miniWeekSpine() + filterChips() +
+      '<section class="content-section"><div class="section-heading"><h2 class="section-title display-type">No fixed date</h2><span class="section-count">' + periods.length + '</span></div>' +
       (periods.length ? groupPeriods(periods, true) : emptyState('Nothing waiting', 'Periods without a date will collect here.', 'new-period', 'Add to Eventually')) +
       '<p class="drag-hint">Drop onto any date above to schedule it.</p></section>';
   }
@@ -297,32 +297,32 @@
       if (index === path.length - 1) return '<span class="current">/ ' + escapeHTML(item.title) + '</span>';
       return '<span>/</span><button data-action="open-period" data-id="' + escapeHTML(item.id) + '">' + escapeHTML(item.title) + '</button>';
     }).join('') + '</div>';
-    const hero = '<section class="period-hero" data-drop-period="' + escapeHTML(period.id) + '" style="--category-color:' + escapeHTML(color) + '"><div class="hero-kicker">' + icon(category ? category.icon : 'circle') + escapeHTML(category ? category.name : 'Uncategorized') + '</div><h1 class="hero-title">' + escapeHTML(period.title) + '</h1><p class="hero-date dot-matrix">' + escapeHTML(periodDateLabel(period)) + '</p>' + (period.notes ? '<p class="hero-notes">' + escapeHTML(period.notes) + '</p>' : '') +
+    const hero = '<section class="period-hero" data-drop-period="' + escapeHTML(period.id) + '" style="--category-color:' + escapeHTML(color) + '"><div class="hero-kicker">' + icon(category ? category.icon : 'circle') + escapeHTML(category ? category.name : 'Uncategorized') + '</div><h1 class="hero-title">' + escapeHTML(period.title) + '</h1><p class="hero-date display-type">' + escapeHTML(periodDateLabel(period)) + '</p>' + (period.notes ? '<p class="hero-notes">' + escapeHTML(period.notes) + '</p>' : '') +
       '<div class="hero-actions"><button class="text-button" data-action="toggle-complete" data-id="' + escapeHTML(period.id) + '">' + icon('check') + (period.completed ? 'Completed' : 'Mark complete') + '</button><button class="text-button" data-action="edit-period" data-id="' + escapeHTML(period.id) + '">' + icon('edit') + 'Edit</button><button class="text-button" data-action="new-child">' + icon('plus') + 'Add inside</button><button class="text-button danger" data-action="delete-period" data-id="' + escapeHTML(period.id) + '">' + icon('trash') + 'Delete</button></div></section>';
-    return breadcrumb + hero + '<section class="content-section"><div class="section-heading"><h2 class="section-title dot-matrix">Inside this period</h2><span class="section-count">' + children.length + '</span></div>' +
+    return breadcrumb + hero + '<section class="content-section"><div class="section-heading"><h2 class="section-title display-type">Inside this period</h2><span class="section-count">' + children.length + '</span></div>' +
       (children.length ? groupPeriods(children, false) : emptyState('A quieter layer', 'Add something inside ' + period.title + ', or drag a period here.', 'new-child', 'Add inside')) +
       '<p class="drag-hint">Drop a period on this header to nest it here. Deeper layers stay one tap away.</p></section>';
   }
 
   function renderCategories() {
-    return '<div class="view-heading"><h1 class="view-title dot-matrix">Categories</h1><p class="view-subtitle">Give every layer a place. Colors stay muted; structure does the talking.</p></div>' +
-      '<div class="section-heading"><h2 class="section-title dot-matrix">' + state.categories.length + ' categories</h2><button class="text-button" data-action="new-category">' + icon('plus') + ' New category</button></div>' +
+    return '<div class="view-heading"><h1 class="view-title display-type">Categories</h1><p class="view-subtitle">Give every layer a place. Colors stay muted; structure does the talking.</p></div>' +
+      '<div class="section-heading"><h2 class="section-title display-type">' + state.categories.length + ' categories</h2><button class="text-button" data-action="new-category">' + icon('plus') + ' New category</button></div>' +
       '<div class="category-list">' + state.categories.map(function (category) {
         const count = state.periods.filter(function (period) { return period.categoryId === category.id; }).length;
         return '<div class="category-row" style="--category-color:' + escapeHTML(category.color) + '"><div class="category-icon-box">' + icon(category.icon) + '</div><div><div class="category-row-title">' + escapeHTML(category.name) + '</div><div class="category-row-meta">' + count + ' ' + (count === 1 ? 'period' : 'periods') + '</div></div><button class="icon-button" data-action="edit-category" data-id="' + escapeHTML(category.id) + '" aria-label="Edit ' + escapeHTML(category.name) + '">' + icon('edit') + '</button></div>';
       }).join('') + '</div>' +
-      '<section class="settings-block"><div class="settings-row"><div><strong>On this device</strong>Depth works fully offline. Your periods never leave this phone.</div><span class="offline-pill">Saved</span></div><div class="settings-row"><div><strong>Starter layers</strong>Restore the realistic example periods and categories.</div><button class="text-button" data-action="reset-demo">Reset examples</button></div><div class="settings-row"><div><strong>Depth</strong>Version 1.0 · Android</div><span class="section-count">MIT</span></div></section>';
+      '<section class="settings-block"><div class="settings-row"><div><strong>On this device</strong>Depth works fully offline. Your periods never leave this phone.</div><span class="offline-pill">Saved</span></div><div class="settings-row"><div><strong>Starter layers</strong>Restore the realistic example periods and categories.</div><button class="text-button" data-action="reset-demo">Reset examples</button></div><div class="settings-row"><div><strong>Depth</strong>Version 1.0.1 · Android</div><span class="section-count">MIT</span></div></section>';
   }
 
   function searchResultsHTML() {
     let periods = M.searchPeriods(state.periods, state.searchQuery).filter(matchesFilters);
     if (!state.searchQuery.trim()) return '<div class="empty-state"><div class="empty-title">Find any layer</div><p class="empty-copy">Search titles and notes across every depth. Category filters apply here too.</p></div>';
     if (!periods.length) return emptyState('No matches', 'Try another word or clear the category filters.', 'clear-filters', 'Clear filters');
-    return '<div class="section-heading"><h2 class="section-title dot-matrix">' + periods.length + ' matches</h2></div><div class="period-list">' + periods.map(function (period) { return periodCard(period, true); }).join('') + '</div>';
+    return '<div class="section-heading"><h2 class="section-title display-type">' + periods.length + ' matches</h2></div><div class="period-list">' + periods.map(function (period) { return periodCard(period, true); }).join('') + '</div>';
   }
 
   function renderSearch() {
-    return '<div class="view-heading"><h1 class="view-title dot-matrix">Search</h1><p class="view-subtitle">Every title and note, at every depth.</p></div>' +
+    return '<div class="view-heading"><h1 class="view-title display-type">Search</h1><p class="view-subtitle">Every title and note, at every depth.</p></div>' +
       filterChips() + '<section class="search-panel"><div class="search-field">' + icon('search') + '<input id="search-input" class="search-input" type="search" placeholder="Search Depth" value="' + escapeHTML(state.searchQuery) + '" aria-label="Search periods"></div></section><section class="content-section search-results" id="search-results">' + searchResultsHTML() + '</section>';
   }
 
@@ -347,7 +347,7 @@
 
   function openConfirm(title, message, label, callback) {
     confirmAction = callback;
-    showModal('<div class="modal-header"><div><h2 class="modal-title dot-matrix">' + escapeHTML(title) + '</h2><p class="modal-copy">' + escapeHTML(message) + '</p></div><button class="icon-button" data-action="close-modal" aria-label="Close">' + icon('close') + '</button></div><div class="modal-actions"><button class="text-button" data-action="close-modal">Cancel</button><button class="text-button danger" data-action="confirm-yes">' + escapeHTML(label) + '</button></div>');
+    showModal('<div class="modal-header"><div><h2 class="modal-title display-type">' + escapeHTML(title) + '</h2><p class="modal-copy">' + escapeHTML(message) + '</p></div><button class="icon-button" data-action="close-modal" aria-label="Close">' + icon('close') + '</button></div><div class="modal-actions"><button class="text-button" data-action="close-modal">Cancel</button><button class="text-button danger" data-action="confirm-yes">' + escapeHTML(label) + '</button></div>');
   }
 
   function toDateTimeLocal(value) {
@@ -379,7 +379,7 @@
       end: null, completed: false, parentId: parentId || state.openPeriodId || null
     };
     const title = existing ? 'Edit period' : 'New period';
-    showModal('<div class="modal-header"><div><h2 class="modal-title dot-matrix">' + title + '</h2><p class="modal-copy">Every period can hold another layer.</p></div><button class="icon-button" data-action="close-modal" aria-label="Close">' + icon('close') + '</button></div>' +
+    showModal('<div class="modal-header"><div><h2 class="modal-title display-type">' + title + '</h2><p class="modal-copy">Every period can hold another layer.</p></div><button class="icon-button" data-action="close-modal" aria-label="Close">' + icon('close') + '</button></div>' +
       '<form id="period-form" data-id="' + escapeHTML(existing ? existing.id : '') + '"><div class="form-grid">' +
       '<div class="field"><label for="period-title">Title</label><input id="period-title" class="input" name="title" required maxlength="120" value="' + escapeHTML(period.title) + '" placeholder="What are you planning?"></div>' +
       '<div class="field"><label for="period-notes">Notes</label><textarea id="period-notes" class="textarea" name="notes" maxlength="2000" placeholder="A little context, if it helps">' + escapeHTML(period.notes || '') + '</textarea></div>' +
@@ -452,7 +452,7 @@
   function openCategoryEditor(id) {
     const existing = id ? M.getCategory(state.categories, id) : null;
     const category = existing || { id: '', name: '', icon: 'circle', color: M.CATEGORY_COLORS[state.categories.length % M.CATEGORY_COLORS.length] };
-    showModal('<div class="modal-header"><div><h2 class="modal-title dot-matrix">' + (existing ? 'Edit category' : 'New category') + '</h2><p class="modal-copy">A quiet label, a monochrome mark, a matte color.</p></div><button class="icon-button" data-action="close-modal" aria-label="Close">' + icon('close') + '</button></div>' +
+    showModal('<div class="modal-header"><div><h2 class="modal-title display-type">' + (existing ? 'Edit category' : 'New category') + '</h2><p class="modal-copy">A quiet label, a monochrome mark, a matte color.</p></div><button class="icon-button" data-action="close-modal" aria-label="Close">' + icon('close') + '</button></div>' +
       '<form id="category-form" data-id="' + escapeHTML(existing ? existing.id : '') + '"><div class="form-grid">' +
       '<input type="hidden" name="icon" value="' + escapeHTML(category.icon) + '"><input type="hidden" name="color" value="' + escapeHTML(category.color) + '">' +
       '<div class="field"><label for="category-name">Name</label><input id="category-name" class="input" name="name" required maxlength="60" value="' + escapeHTML(category.name) + '" placeholder="Category name"></div>' +

@@ -20,6 +20,7 @@ public class MainActivity extends Activity {
 
         webView = new WebView(this);
         WebSettings settings = webView.getSettings();
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
@@ -44,6 +45,7 @@ public class MainActivity extends Activity {
             }
         });
         setContentView(webView);
+        webView.clearCache(true);
         webView.loadUrl("file:///android_asset/index.html");
     }
 

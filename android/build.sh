@@ -25,7 +25,7 @@ javac -source 8 -target 8 -encoding UTF-8 -cp "$PLATFORM" -d "$BUILD/classes" @"
 jar cf "$BUILD/classes.jar" -C "$BUILD/classes" .
 "$BUILD_TOOLS/d8" --lib "$PLATFORM" --min-api 23 --output "$BUILD/dex" "$BUILD/classes.jar"
 "$BUILD_TOOLS/aapt2" compile --dir "$ANDROID_DIR/res" -o "$BUILD/compiled-resources.zip"
-"$BUILD_TOOLS/aapt2" link -o "$BUILD/base.apk" -I "$PLATFORM" --manifest "$ANDROID_DIR/AndroidManifest.xml" -R "$BUILD/compiled-resources.zip" --auto-add-overlay --min-sdk-version 23 --target-sdk-version 34 --version-code 1 --version-name 1.0.0
+"$BUILD_TOOLS/aapt2" link -o "$BUILD/base.apk" -I "$PLATFORM" --manifest "$ANDROID_DIR/AndroidManifest.xml" -R "$BUILD/compiled-resources.zip" --auto-add-overlay --min-sdk-version 23 --target-sdk-version 34 --version-code 2 --version-name 1.0.1
 cp "$BUILD/base.apk" "$BUILD/unsigned.apk"
 cp -R "$ANDROID_DIR/assets" "$BUILD/apk/assets"
 cp "$BUILD/dex/classes.dex" "$BUILD/apk/classes.dex"
