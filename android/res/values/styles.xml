@@ -1,0 +1,13 @@
+<resources>
+    <color name="depth_background">#121316</color>
+    <color name="depth_surface">#17191D</color>
+    <color name="depth_text">#E9E7E0</color>
+    <style name="DepthTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">@color/depth_background</item>
+        <item name="android:colorAccent">@color/depth_text</item>
+        <item name="android:statusBarColor">@color/depth_background</item>
+        <item name="android:navigationBarColor">@color/depth_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
